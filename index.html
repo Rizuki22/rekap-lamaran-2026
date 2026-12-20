@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Rekap Lamaran Kerja 2026</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root {
+--bg: #000000;
+--surface: #0a0d12;
+--surface-2: #11161f;
+--border: #1e293b;
+--cyan: #00f0ff;
+--green: #00ff88;
+--amber: #ffb800;
+--red: #ff4757;
+--text: #e2e8f0;
+--muted: #64748b;
+}
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+-webkit-tap-highlight-color: transparent;
+}
+body {
+font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+background: var(--bg);
+color: var(--text);
+line-height: 1.5;
+padding-bottom: 84px;
+min-height: 100vh;
+}
+.mono {
+font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 40;
+background: rgba(0, 0, 0, 0.92);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid var(--border);
+padding: 14px 16px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+}
+.brand h1 {
+font-size: 16px;
+font-weight: 700;
+color: var(--cyan);
+letter-spacing: 0.4px;
+}
+.brand p {
+font-size: 11px;
+color: var(--muted);
+}
+.btn-sync {
+background: var(--surface-2);
+border: 1px solid var(--border);
+color: var(--green);
+padding: 8px 12px;
+border-radius: 8px;
+font-size: 12px;
+font-weight: 600;
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+gap: 6px;
+}
+.btn-sync:active {
+border-color: var(--green);
+}
+.container {
+max-width: 680px;
+margin: 0 auto;
+padding: 14px 16px;
+}
+.stats {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 10px;
+margin-bottom: 14px;
+}
+.stat-card {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 10px;
+padding: 12px 10px;
+text-align: center;
+}
+.stat-value {
+font-size: 22px;
+font-weight: 700;
+color: var(--cyan);
+line-height: 1.2;
+}
+.stat-card.sent .stat-value {
+color: var(--green);
+}
+.stat-card.pending .stat-value {
+color: var(--amber);
+}
+.stat-label {
+font-size: 11px;
+color: var(--muted);
+margin-top: 2px;
+}
+.search-box {
+width: 100%;
+background: var(--surface);
+border: 1px solid var(--border);
+color: var(--text);
+border-radius: 10px;
+padding: 11px 14px;
+font-size: 14px;
+outline: none;
+margin-bottom: 12px;
+}
+.search-box:focus {
+border-color: var(--cyan);
+}
+.filters {
+display: flex;
+gap: 8px;
+overflow-x: auto;
+padding-bottom: 6px;
+margin-bottom: 14px;
+scrollbar-width: none;
+}
+.filters::-webkit-scrollbar {
+display: none;
+}
+.filter-btn {
+flex: 0 0 auto;
+background: var(--surface);
+border: 1px solid var(--border);
+color: var(--muted);
+padding: 7px 12px;
+border-radius: 999px;
+font-size: 12px;
+font-weight: 600;
+cursor: pointer;
+}
+.filter-btn.active {
+background: rgba(0, 240, 255, 0.12);
+border-color: var(--cyan);
+color: var(--cyan);
+}
+.list {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+.card {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 14px;
+}
+.card-top {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+gap: 10px;
+margin-bottom: 6px;
+}
+.card-title {
+font-size: 15px;
+font-weight: 700;
+color: #f8fafc;
+}
+.card-company {
+font-size: 13px;
+color: var(--cyan);
+font-weight: 500;
+margin-bottom: 8px;
+}
+.badge {
+flex: 0 0 auto;
+font-size: 10px;
+font-weight: 700;
+padding: 4px 8px;
+border-radius: 6px;
+text-transform: uppercase;
+letter-spacing: 0.3px;
+border: 1px solid var(--border);
+background: var(--surface-2);
+color: var(--muted);
+}
+.badge.sent {
+color: var(--green);
+border-color: rgba(0, 255, 136, 0.35);
+background: rgba(0, 255, 136, 0.08);
+}
+.badge.draft {
+color: var(--amber);
+border-color: rgba(255, 184, 0, 0.35);
+background: rgba(255, 184, 0, 0.08);
+}
+.badge.reject {
+color: var(--red);
+border-color: rgba(255, 71, 87, 0.35);
+background: rgba(255, 71, 87, 0.08);
+}
+.meta {
+display: flex;
+flex-wrap: wrap;
+gap: 6px 14px;
+font-size: 12px;
+color: var(--muted);
+margin-bottom: 8px;
+}
+.detail-toggle {
+background: none;
+border: none;
+color: var(--cyan);
+font-size: 12px;
+font-weight: 600;
+cursor: pointer;
+padding: 4px 0;
+}
+.details {
+display: none;
+margin-top: 10px;
+padding-top: 10px;
+border-top: 1px solid var(--border);
+font-size: 12px;
+color: #cbd5e1;
+}
+.details.open {
+display: block;
+}
+.details p {
+margin-bottom: 6px;
+}
+.details strong {
+color: var(--muted);
+}
+.empty, .loading {
+text-align: center;
+padding: 36px 16px;
+color: var(--muted);
+font-size: 14px;
+background: var(--surface);
+border: 1px dashed var(--border);
+border-radius: 12px;
+}
+.fab {
+position: fixed;
+right: 18px;
+bottom: 20px;
+z-index: 45;
+background: var(--green);
+color: #000;
+border: none;
+border-radius: 999px;
+padding: 13px 18px;
+font-size: 14px;
+font-weight: 700;
+box-shadow: 0 6px 24px rgba(0, 255, 136, 0.25);
+cursor: pointer;
+}
+.fab:active {
+transform: scale(0.96);
+}
+.modal-backdrop {
+display: none;
+position: fixed;
+inset: 0;
+z-index: 60;
+background: rgba(0, 0, 0, 0.8);
+backdrop-filter: blur(4px);
+align-items: flex-end;
+justify-content: center;
+}
+.modal-backdrop.open {
+display: flex;
+}
+.modal {
+width: 100%;
+max-width: 600px;
+max-height: 90vh;
+overflow-y: auto;
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 16px 16px 0 0;
+padding: 18px 16px 24px;
+}
+.modal-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 14px;
+}
+.modal-header h2 {
+font-size: 16px;
+color: var(--cyan);
+}
+.btn-close {
+background: none;
+border: none;
+color: var(--muted);
+font-size: 22px;
+cursor: pointer;
+line-height: 1;
+}
+.form-group {
+margin-bottom: 12px;
+}
+.form-group label {
+display: block;
+font-size: 12px;
+color: var(--muted);
+margin-bottom: 4px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+width: 100%;
+background: var(--bg);
+border: 1px solid var(--border);
+color: var(--text);
+border-radius: 8px;
+padding: 10px 12px;
+font-size: 14px;
+outline: none;
+font-family: inherit;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+border-color: var(--cyan);
+}
+.form-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+}
+.btn-submit {
+width: 100%;
+background: var(--cyan);
+color: #000;
+border: none;
+border-radius: 10px;
+padding: 13px;
+font-size: 14px;
+font-weight: 700;
+cursor: pointer;
+margin-top: 6px;
+}
+.btn-submit:disabled {
+opacity: 0.6;
+}
+.toast {
+position: fixed;
+left: 50%;
+bottom: 82px;
+transform: translateX(-50%);
+z-index: 80;
+background: var(--surface-2);
+border: 1px solid var(--green);
+color: var(--green);
+padding: 10px 16px;
+border-radius: 999px;
+font-size: 12px;
+font-weight: 600;
+display: none;
+}
+.toast.show {
+display: block;
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<h1 class="mono">&gt;_ REKAP LAMARAN 2026</h1>
+<p>Google Sheets Database • Mobile Tracker</p>
+</div>
+<button class="btn-sync" id="btnSync" type="button">↻ Sync</button>
+</header>
+<main class="container">
+<section class="stats">
+<div class="stat-card">
+<div class="stat-value mono" id="statTotal">0</div>
+<div class="stat-label">Total</div>
+</div>
+<div class="stat-card sent">
+<div class="stat-value mono" id="statSent">0</div>
+<div class="stat-label">Sudah Dikirim</div>
+</div>
+<div class="stat-card pending">
+<div class="stat-value mono" id="statOther">0</div>
+<div class="stat-label">Lainnya</div>
+</div>
+</section>
+<input class="search-box" id="searchInput" type="search" placeholder="Cari posisi, perusahaan, atau lokasi...">
+<div class="filters" id="filterBar">
+<button class="filter-btn active" data-filter="all" type="button">Semua</button>
+<button class="filter-btn" data-filter="sent" type="button">Sudah Dikirim</button>
+<button class="filter-btn" data-filter="draft" type="button">Draft / Proses</button>
+<button class="filter-btn" data-filter="reject" type="button">Batal / Ditolak</button>
+</div>
+<section class="list" id="appList">
+<div class="loading">Memuat data dari Google Sheets...</div>
+</section>
+</main>
+<button class="fab" id="btnOpenModal" type="button">+ Tambah</button>
+<div class="modal-backdrop" id="modalBackdrop">
+<div class="modal">
+<div class="modal-header">
+<h2 class="mono">+ Lamaran Baru</h2>
+<button class="btn-close" id="btnCloseModal" type="button">&times;</button>
+</div>
+<form id="addForm">
+<div class="form-row">
+<div class="form-group">
+<label for="fTanggal">Tanggal Catat</label>
+<input id="fTanggal" type="date" required>
+</div>
+<div class="form-group">
+<label for="fStatus">Status Lamaran</label>
+<select id="fStatus">
+<option value="Sudah Dikirim">Sudah Dikirim</option>
+<option value="Proses Seleksi">Proses Seleksi</option>
+<option value="Interview">Interview</option>
+<option value="Draft">Draft</option>
+<option value="Tidak Dilanjutkan">Tidak Dilanjutkan</option>
+</select>
+</div>
+</div>
+<div class="form-group">
+<label for="fPosisi">Posisi *</label>
+<input id="fPosisi" type="text" placeholder="Contoh: Admin Gudang" required>
+</div>
+<div class="form-group">
+<label for="fPerusahaan">Perusahaan / Instansi *</label>
+<input id="fPerusahaan" type="text" placeholder="Contoh: PT Maju Jaya" required>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="fLokasi">Lokasi</label>
+<input id="fLokasi" type="text" placeholder="Bandung">
+</div>
+<div class="form-group">
+<label for="fKontak">Email / Kontak</label>
+<input id="fKontak" type="text" placeholder="hrd@perusahaan.com">
+</div>
+</div>
+<div class="form-group">
+<label for="fSubjek">Subjek Email</label>
+<input id="fSubjek" type="text" placeholder="Admin - Rizki Nuraini">
+</div>
+<div class="form-group">
+<label for="fPersyaratan">Persyaratan Utama</label>
+<textarea id="fPersyaratan" rows="2" placeholder="Ringkasan kualifikasi..."></textarea>
+</div>
+<div class="form-group">
+<label for="fBerkas">Berkas Diminta</label>
+<input id="fBerkas" type="text" placeholder="CV, Ijazah, Transkrip">
+</div>
+<div class="form-group">
+<label for="fCatatan">Catatan / Kendala</label>
+<textarea id="fCatatan" rows="2" placeholder="Deadline, jadwal tes, atau catatan..."></textarea>
+</div>
+<button class="btn-submit" id="btnSubmit" type="submit">Simpan ke Google Sheets</button>
+</form>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbxQAYspCLDs7rx-RFjIUp0812JaLZXMGd8bt-_tym5mZ-qLAsUDIZTcuqCHkPpwLJqq/exec';
+let allData = [];
+let activeFilter = 'all';
+const elList = document.getElementById('appList');
+const elSearch = document.getElementById('searchInput');
+const elStatTotal = document.getElementById('statTotal');
+const elStatSent = document.getElementById('statSent');
+const elStatOther = document.getElementById('statOther');
+const elModal = document.getElementById('modalBackdrop');
+const elToast = document.getElementById('toast');
+function showToast(msg) {
+elToast.textContent = msg;
+elToast.classList.add('show');
+setTimeout(() => elToast.classList.remove('show'), 2500);
+}
+function getField(item, keywords) {
+const keys = Object.keys(item);
+for (const kw of keywords) {
+const found = keys.find(k => k.toLowerCase().includes(kw));
+if (found && item[found] !== null && item[found] !== undefined) {
+return String(item[found]).trim();
+}
+}
+return '';
+}
+function formatDate(val) {
+if (!val) return '-';
+const d = new Date(val);
+if (isNaN(d.getTime())) return val;
+return d.toISOString().split('T')[0];
+}
+function classifyStatus(status) {
+const s = (status || '').toLowerCase();
+if (s.includes('kirim') || s.includes('sent')) return 'sent';
+if (s.includes('batal') || s.includes('tolak') || s.includes('tidak')) return 'reject';
+return 'draft';
+}
+function escapeHtml(str) {
+return String(str || '').replace(/[&<>"']/g, m => ({
+'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[m]));
+}
+async function loadData() {
+elList.innerHTML = '<div class="loading">Memuat data dari Google Sheets...</div>';
+try {
+const res = await fetch(API_URL + '?t=' + Date.now());
+const json = await res.json();
+allData = Array.isArray(json) ? json.slice().reverse() : [];
+updateStats();
+renderList();
+showToast('Data tersinkronisasi');
+} catch (err) {
+elList.innerHTML = '<div class="empty">Gagal memuat data. Pastikan koneksi internet aktif dan akses Web App sudah "Siapa saja".</div>';
+}
+}
+function updateStats() {
+const total = allData.length;
+const sent = allData.filter(item => classifyStatus(getField(item, ['status'])) === 'sent').length;
+elStatTotal.textContent = total;
+elStatSent.textContent = sent;
+elStatOther.textContent = Math.max(0, total - sent);
+}
+function renderList() {
+const q = elSearch.value.trim().toLowerCase();
+const filtered = allData.filter(item => {
+const status = getField(item, ['status']);
+const cat = classifyStatus(status);
+if (activeFilter !== 'all' && cat !== activeFilter) return false;
+if (!q) return true;
+const text = Object.values(item).join(' ').toLowerCase();
+return text.includes(q);
+});
+if (filtered.length === 0) {
+elList.innerHTML = '<div class="empty">Tidak ada data lamaran yang cocok.</div>';
+return;
+}
+elList.innerHTML = filtered.map((item, idx) => {
+const no = getField(item, ['no']);
+const tanggal = formatDate(getField(item, ['tanggal']));
+const posisi = getField(item, ['posisi']) || 'Tanpa Posisi';
+const perusahaan = getField(item, ['perusahaan', 'instansi']) || '-';
+const lokasi = getField(item, ['lokasi']) || '-';
+const kontak = getField(item, ['email', 'kontak']);
+const subjek = getField(item, ['subjek']);
+const persyaratan = getField(item, ['persyaratan']);
+const berkas = getField(item, ['berkas']);
+const status = getField(item, ['status']) || '-';
+const catatan = getField(item, ['catatan', 'kendala']);
+const badgeClass = classifyStatus(status);
+return `
+<article class="card">
+<div class="card-top">
+<div>
+<div class="card-title">${escapeHtml(posisi)}</div>
+<div class="card-company">${escapeHtml(perusahaan)}</div>
+</div>
+<span class="badge ${badgeClass}">${escapeHtml(status)}</span>
+</div>
+<div class="meta">
+<span>#${escapeHtml(no)}</span>
+<span>📅 ${escapeHtml(tanggal)}</span>
+<span>📍 ${escapeHtml(lokasi)}</span>
+</div>
+<button class="detail-toggle" type="button" data-idx="${idx}">Lihat detail ▾</button>
+<div class="details" id="detail-${idx}">
+${kontak ? `<p><strong>Kontak:</strong> ${escapeHtml(kontak)}</p>` : ''}
+${subjek ? `<p><strong>Subjek:</strong> ${escapeHtml(subjek)}</p>` : ''}
+${berkas ? `<p><strong>Berkas:</strong> ${escapeHtml(berkas)}</p>` : ''}
+${persyaratan ? `<p><strong>Persyaratan:</strong> ${escapeHtml(persyaratan)}</p>` : ''}
+${catatan ? `<p><strong>Catatan:</strong> ${escapeHtml(catatan)}</p>` : ''}
+</div>
+</article>`;
+}).join('');
+document.querySelectorAll('.detail-toggle').forEach(btn => {
+btn.addEventListener('click', () => {
+const panel = document.getElementById('detail-' + btn.dataset.idx);
+const isOpen = panel.classList.toggle('open');
+btn.textContent = isOpen ? 'Tutup detail ▴' : 'Lihat detail ▾';
+});
+});
+}
+document.getElementById('btnSync').addEventListener('click', loadData);
+elSearch.addEventListener('input', renderList);
+document.querySelectorAll('.filter-btn').forEach(btn => {
+btn.addEventListener('click', () => {
+document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+activeFilter = btn.dataset.filter;
+renderList();
+});
+});
+document.getElementById('btnOpenModal').addEventListener('click', () => {
+document.getElementById('fTanggal').value = new Date().toISOString().split('T')[0];
+elModal.classList.add('open');
+});
+document.getElementById('btnCloseModal').addEventListener('click', () => elModal.classList.remove('open'));
+elModal.addEventListener('click', e => {
+if (e.target === elModal) elModal.classList.remove('open');
+});
+document.getElementById('addForm').addEventListener('submit', async e => {
+e.preventDefault();
+const btn = document.getElementById('btnSubmit');
+btn.disabled = true;
+btn.textContent = 'Menyimpan...';
+const payload = {
+tanggal: document.getElementById('fTanggal').value,
+posisi: document.getElementById('fPosisi').value.trim(),
+perusahaan: document.getElementById('fPerusahaan').value.trim(),
+lokasi: document.getElementById('fLokasi').value.trim(),
+kontak: document.getElementById('fKontak').value.trim(),
+subjek: document.getElementById('fSubjek').value.trim(),
+persyaratan: document.getElementById('fPersyaratan').value.trim(),
+berkas: document.getElementById('fBerkas').value.trim(),
+status: document.getElementById('fStatus').value,
+catatan: document.getElementById('fCatatan').value.trim()
+};
+try {
+await fetch(API_URL, {
+method: 'POST',
+mode: 'no-cors',
+headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+body: JSON.stringify(payload)
+});
+document.getElementById('addForm').reset();
+elModal.classList.remove('open');
+showToast('Lamaran terkirim ke Sheets');
+setTimeout(loadData, 1200);
+} catch (err) {
+showToast('Gagal menyimpan data');
+} finally {
+btn.disabled = false;
+btn.textContent = 'Simpan ke Google Sheets';
+}
+});
+loadData();
+</script>
+</body>
+</html>
