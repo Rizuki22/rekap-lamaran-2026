@@ -4,20 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Rekap Lamaran Kerja 2026</title>
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#2563eb">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root {
---bg: #000000;
---surface: #0a0d12;
---surface-2: #11161f;
---border: #1e293b;
---cyan: #00f0ff;
---green: #00ff88;
---amber: #ffb800;
---red: #ff4757;
---text: #e2e8f0;
+--bg: #f1f5f9;
+--surface: #ffffff;
+--surface-2: #f8fafc;
+--border: #e2e8f0;
+--primary: #2563eb;
+--primary-soft: #eff6ff;
+--green: #059669;
+--green-soft: #ecfdf5;
+--amber: #d97706;
+--amber-soft: #fffbeb;
+--red: #dc2626;
+--red-soft: #fef2f2;
+--text: #0f172a;
 --muted: #64748b;
 }
 * {
@@ -31,50 +35,46 @@ font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 background: var(--bg);
 color: var(--text);
 line-height: 1.5;
-padding-bottom: 84px;
+padding-bottom: 90px;
 min-height: 100vh;
-}
-.mono {
-font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 header {
 position: sticky;
 top: 0;
 z-index: 40;
-background: rgba(0, 0, 0, 0.92);
-backdrop-filter: blur(10px);
-border-bottom: 1px solid var(--border);
+background: var(--primary);
+color: #ffffff;
 padding: 14px 16px;
 display: flex;
 align-items: center;
 justify-content: space-between;
 gap: 10px;
+box-shadow: 0 2px 10px rgba(37, 99, 235, 0.2);
 }
 .brand h1 {
 font-size: 16px;
 font-weight: 700;
-color: var(--cyan);
-letter-spacing: 0.4px;
+letter-spacing: 0.2px;
 }
 .brand p {
 font-size: 11px;
-color: var(--muted);
+opacity: 0.9;
 }
 .btn-sync {
-background: var(--surface-2);
-border: 1px solid var(--border);
-color: var(--green);
-padding: 8px 12px;
+background: rgba(255, 255, 255, 0.18);
+border: 1px solid rgba(255, 255, 255, 0.35);
+color: #ffffff;
+padding: 7px 12px;
 border-radius: 8px;
 font-size: 12px;
 font-weight: 600;
 cursor: pointer;
 display: inline-flex;
 align-items: center;
-gap: 6px;
+gap: 5px;
 }
 .btn-sync:active {
-border-color: var(--green);
+background: rgba(255, 255, 255, 0.3);
 }
 .container {
 max-width: 680px;
@@ -83,32 +83,37 @@ padding: 14px 16px;
 }
 .stats {
 display: grid;
-grid-template-columns: repeat(3, 1fr);
-gap: 10px;
+grid-template-columns: repeat(4, 1fr);
+gap: 8px;
 margin-bottom: 14px;
 }
 .stat-card {
 background: var(--surface);
 border: 1px solid var(--border);
 border-radius: 10px;
-padding: 12px 10px;
+padding: 10px 6px;
 text-align: center;
+box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 .stat-value {
-font-size: 22px;
+font-size: 20px;
 font-weight: 700;
-color: var(--cyan);
+color: var(--primary);
 line-height: 1.2;
 }
 .stat-card.sent .stat-value {
-color: var(--green);
-}
-.stat-card.pending .stat-value {
 color: var(--amber);
 }
+.stat-card.accepted .stat-value {
+color: var(--green);
+}
+.stat-card.reject .stat-value {
+color: var(--red);
+}
 .stat-label {
-font-size: 11px;
+font-size: 10px;
 color: var(--muted);
+font-weight: 600;
 margin-top: 2px;
 }
 .search-box {
@@ -121,9 +126,11 @@ padding: 11px 14px;
 font-size: 14px;
 outline: none;
 margin-bottom: 12px;
+box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 .search-box:focus {
-border-color: var(--cyan);
+border-color: var(--primary);
+box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 .filters {
 display: flex;
@@ -141,16 +148,16 @@ flex: 0 0 auto;
 background: var(--surface);
 border: 1px solid var(--border);
 color: var(--muted);
-padding: 7px 12px;
+padding: 7px 13px;
 border-radius: 999px;
 font-size: 12px;
 font-weight: 600;
 cursor: pointer;
 }
 .filter-btn.active {
-background: rgba(0, 240, 255, 0.12);
-border-color: var(--cyan);
-color: var(--cyan);
+background: var(--primary);
+border-color: var(--primary);
+color: #ffffff;
 }
 .list {
 display: flex;
@@ -162,6 +169,7 @@ background: var(--surface);
 border: 1px solid var(--border);
 border-radius: 12px;
 padding: 14px;
+box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 .card-top {
 display: flex;
@@ -173,12 +181,12 @@ margin-bottom: 6px;
 .card-title {
 font-size: 15px;
 font-weight: 700;
-color: #f8fafc;
+color: var(--text);
 }
 .card-company {
 font-size: 13px;
-color: var(--cyan);
-font-weight: 500;
+color: var(--primary);
+font-weight: 600;
 margin-bottom: 8px;
 }
 .badge {
@@ -193,20 +201,25 @@ border: 1px solid var(--border);
 background: var(--surface-2);
 color: var(--muted);
 }
-.badge.sent {
+.badge.accepted {
 color: var(--green);
-border-color: rgba(0, 255, 136, 0.35);
-background: rgba(0, 255, 136, 0.08);
+border-color: #a7f3d0;
+background: var(--green-soft);
+}
+.badge.sent {
+color: var(--primary);
+border-color: #bfdbfe;
+background: var(--primary-soft);
 }
 .badge.draft {
 color: var(--amber);
-border-color: rgba(255, 184, 0, 0.35);
-background: rgba(255, 184, 0, 0.08);
+border-color: #fde68a;
+background: var(--amber-soft);
 }
 .badge.reject {
 color: var(--red);
-border-color: rgba(255, 71, 87, 0.35);
-background: rgba(255, 71, 87, 0.08);
+border-color: #fecaca;
+background: var(--red-soft);
 }
 .meta {
 display: flex;
@@ -214,24 +227,47 @@ flex-wrap: wrap;
 gap: 6px 14px;
 font-size: 12px;
 color: var(--muted);
-margin-bottom: 8px;
+margin-bottom: 10px;
+}
+.card-actions {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+padding-top: 8px;
+border-top: 1px solid var(--border);
 }
 .detail-toggle {
 background: none;
 border: none;
-color: var(--cyan);
+color: var(--primary);
 font-size: 12px;
 font-weight: 600;
 cursor: pointer;
 padding: 4px 0;
 }
+.btn-edit-status {
+background: var(--surface-2);
+border: 1px solid var(--border);
+color: var(--text);
+padding: 6px 10px;
+border-radius: 8px;
+font-size: 12px;
+font-weight: 600;
+cursor: pointer;
+}
+.btn-edit-status:active {
+background: var(--primary-soft);
+border-color: var(--primary);
+color: var(--primary);
+}
 .details {
 display: none;
 margin-top: 10px;
 padding-top: 10px;
-border-top: 1px solid var(--border);
+border-top: 1px dashed var(--border);
 font-size: 12px;
-color: #cbd5e1;
+color: #334155;
 }
 .details.open {
 display: block;
@@ -256,14 +292,14 @@ position: fixed;
 right: 18px;
 bottom: 20px;
 z-index: 45;
-background: var(--green);
-color: #000;
+background: var(--primary);
+color: #ffffff;
 border: none;
 border-radius: 999px;
 padding: 13px 18px;
 font-size: 14px;
 font-weight: 700;
-box-shadow: 0 6px 24px rgba(0, 255, 136, 0.25);
+box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
 cursor: pointer;
 }
 .fab:active {
@@ -274,8 +310,8 @@ display: none;
 position: fixed;
 inset: 0;
 z-index: 60;
-background: rgba(0, 0, 0, 0.8);
-backdrop-filter: blur(4px);
+background: rgba(15, 23, 42, 0.5);
+backdrop-filter: blur(2px);
 align-items: flex-end;
 justify-content: center;
 }
@@ -288,9 +324,9 @@ max-width: 600px;
 max-height: 90vh;
 overflow-y: auto;
 background: var(--surface);
-border: 1px solid var(--border);
 border-radius: 16px 16px 0 0;
 padding: 18px 16px 24px;
+box-shadow: 0 -4px 24px rgba(15, 23, 42, 0.15);
 }
 .modal-header {
 display: flex;
@@ -300,13 +336,13 @@ margin-bottom: 14px;
 }
 .modal-header h2 {
 font-size: 16px;
-color: var(--cyan);
+color: var(--text);
 }
 .btn-close {
 background: none;
 border: none;
 color: var(--muted);
-font-size: 22px;
+font-size: 24px;
 cursor: pointer;
 line-height: 1;
 }
@@ -316,6 +352,7 @@ margin-bottom: 12px;
 .form-group label {
 display: block;
 font-size: 12px;
+font-weight: 600;
 color: var(--muted);
 margin-bottom: 4px;
 }
@@ -323,7 +360,7 @@ margin-bottom: 4px;
 .form-group select,
 .form-group textarea {
 width: 100%;
-background: var(--bg);
+background: var(--surface-2);
 border: 1px solid var(--border);
 color: var(--text);
 border-radius: 8px;
@@ -335,7 +372,8 @@ font-family: inherit;
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-border-color: var(--cyan);
+border-color: var(--primary);
+background: #ffffff;
 }
 .form-row {
 display: grid;
@@ -344,8 +382,8 @@ gap: 10px;
 }
 .btn-submit {
 width: 100%;
-background: var(--cyan);
-color: #000;
+background: var(--primary);
+color: #ffffff;
 border: none;
 border-radius: 10px;
 padding: 13px;
@@ -360,17 +398,17 @@ opacity: 0.6;
 .toast {
 position: fixed;
 left: 50%;
-bottom: 82px;
+bottom: 84px;
 transform: translateX(-50%);
 z-index: 80;
-background: var(--surface-2);
-border: 1px solid var(--green);
-color: var(--green);
+background: #0f172a;
+color: #ffffff;
 padding: 10px 16px;
 border-radius: 999px;
 font-size: 12px;
 font-weight: 600;
 display: none;
+box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
 }
 .toast.show {
 display: block;
@@ -380,42 +418,48 @@ display: block;
 <body>
 <header>
 <div class="brand">
-<h1 class="mono">&gt;_ REKAP LAMARAN 2026</h1>
-<p>Google Sheets Database • Mobile Tracker</p>
+<h1>Rekap Lamaran Kerja 2026</h1>
+<p>Terhubung ke Google Sheets</p>
 </div>
 <button class="btn-sync" id="btnSync" type="button">↻ Sync</button>
 </header>
 <main class="container">
 <section class="stats">
 <div class="stat-card">
-<div class="stat-value mono" id="statTotal">0</div>
+<div class="stat-value" id="statTotal">0</div>
 <div class="stat-label">Total</div>
 </div>
 <div class="stat-card sent">
-<div class="stat-value mono" id="statSent">0</div>
-<div class="stat-label">Sudah Dikirim</div>
+<div class="stat-value" id="statSent">0</div>
+<div class="stat-label">Dikirim</div>
 </div>
-<div class="stat-card pending">
-<div class="stat-value mono" id="statOther">0</div>
-<div class="stat-label">Lainnya</div>
+<div class="stat-card accepted">
+<div class="stat-value" id="statAccepted">0</div>
+<div class="stat-label">Diterima</div>
+</div>
+<div class="stat-card reject">
+<div class="stat-value" id="statReject">0</div>
+<div class="stat-label">Ditolak</div>
 </div>
 </section>
 <input class="search-box" id="searchInput" type="search" placeholder="Cari posisi, perusahaan, atau lokasi...">
 <div class="filters" id="filterBar">
 <button class="filter-btn active" data-filter="all" type="button">Semua</button>
 <button class="filter-btn" data-filter="sent" type="button">Sudah Dikirim</button>
-<button class="filter-btn" data-filter="draft" type="button">Draft / Proses</button>
-<button class="filter-btn" data-filter="reject" type="button">Batal / Ditolak</button>
+<button class="filter-btn" data-filter="draft" type="button">Proses / Interview</button>
+<button class="filter-btn" data-filter="accepted" type="button">Diterima</button>
+<button class="filter-btn" data-filter="reject" type="button">Ditolak / Batal</button>
 </div>
 <section class="list" id="appList">
 <div class="loading">Memuat data dari Google Sheets...</div>
 </section>
 </main>
 <button class="fab" id="btnOpenModal" type="button">+ Tambah</button>
+
 <div class="modal-backdrop" id="modalBackdrop">
 <div class="modal">
 <div class="modal-header">
-<h2 class="mono">+ Lamaran Baru</h2>
+<h2>Tambah Lamaran Baru</h2>
 <button class="btn-close" id="btnCloseModal" type="button">&times;</button>
 </div>
 <form id="addForm">
@@ -430,6 +474,8 @@ display: block;
 <option value="Sudah Dikirim">Sudah Dikirim</option>
 <option value="Proses Seleksi">Proses Seleksi</option>
 <option value="Interview">Interview</option>
+<option value="Diterima">Diterima</option>
+<option value="Ditolak">Ditolak</option>
 <option value="Draft">Draft</option>
 <option value="Tidak Dilanjutkan">Tidak Dilanjutkan</option>
 </select>
@@ -473,6 +519,39 @@ display: block;
 </form>
 </div>
 </div>
+
+<div class="modal-backdrop" id="statusModalBackdrop">
+<div class="modal">
+<div class="modal-header">
+<h2>Edit Status Lamaran</h2>
+<button class="btn-close" id="btnCloseStatusModal" type="button">&times;</button>
+</div>
+<form id="statusForm">
+<input type="hidden" id="editNo">
+<div class="form-group">
+<label id="editLabelInfo" style="color:#0f172a;font-size:14px;"></label>
+</div>
+<div class="form-group">
+<label for="editStatus">Status Baru</label>
+<select id="editStatus" required>
+<option value="Sudah Dikirim">Sudah Dikirim</option>
+<option value="Proses Seleksi">Proses Seleksi</option>
+<option value="Interview">Interview</option>
+<option value="Diterima">Diterima</option>
+<option value="Ditolak">Ditolak</option>
+<option value="Draft">Draft</option>
+<option value="Tidak Dilanjutkan">Tidak Dilanjutkan</option>
+</select>
+</div>
+<div class="form-group">
+<label for="editCatatan">Catatan (opsional)</label>
+<textarea id="editCatatan" rows="2" placeholder="Misal: Jadwal interview hari Senin / alasan ditolak"></textarea>
+</div>
+<button class="btn-submit" id="btnSaveStatus" type="submit">Simpan Perubahan Status</button>
+</form>
+</div>
+</div>
+
 <div class="toast" id="toast"></div>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbxQAYspCLDs7rx-RFjIUp0812JaLZXMGd8bt-_tym5mZ-qLAsUDIZTcuqCHkPpwLJqq/exec';
@@ -482,9 +561,12 @@ const elList = document.getElementById('appList');
 const elSearch = document.getElementById('searchInput');
 const elStatTotal = document.getElementById('statTotal');
 const elStatSent = document.getElementById('statSent');
-const elStatOther = document.getElementById('statOther');
+const elStatAccepted = document.getElementById('statAccepted');
+const elStatReject = document.getElementById('statReject');
 const elModal = document.getElementById('modalBackdrop');
+const elStatusModal = document.getElementById('statusModalBackdrop');
 const elToast = document.getElementById('toast');
+
 function showToast(msg) {
 elToast.textContent = msg;
 elToast.classList.add('show');
@@ -506,10 +588,21 @@ const d = new Date(val);
 if (isNaN(d.getTime())) return val;
 return d.toISOString().split('T')[0];
 }
+function sortNewestFirst(data) {
+return data.slice().sort((a, b) => {
+const noA = Number(getField(a, ['no'])) || 0;
+const noB = Number(getField(b, ['no'])) || 0;
+const dateA = new Date(getField(a, ['tanggal'])).getTime() || 0;
+const dateB = new Date(getField(b, ['tanggal'])).getTime() || 0;
+if (dateB !== dateA) return dateB - dateA;
+return noB - noA;
+});
+}
 function classifyStatus(status) {
 const s = (status || '').toLowerCase();
+if (s.includes('terima') || s.includes('lolos') || s.includes('accept')) return 'accepted';
+if (s.includes('tolak') || s.includes('batal') || s.includes('tidak') || s.includes('gagal')) return 'reject';
 if (s.includes('kirim') || s.includes('sent')) return 'sent';
-if (s.includes('batal') || s.includes('tolak') || s.includes('tidak')) return 'reject';
 return 'draft';
 }
 function escapeHtml(str) {
@@ -522,7 +615,7 @@ elList.innerHTML = '<div class="loading">Memuat data dari Google Sheets...</div>
 try {
 const res = await fetch(API_URL + '?t=' + Date.now());
 const json = await res.json();
-allData = Array.isArray(json) ? json.slice().reverse() : [];
+allData = Array.isArray(json) ? sortNewestFirst(json) : [];
 updateStats();
 renderList();
 showToast('Data tersinkronisasi');
@@ -533,9 +626,12 @@ elList.innerHTML = '<div class="empty">Gagal memuat data. Pastikan koneksi inter
 function updateStats() {
 const total = allData.length;
 const sent = allData.filter(item => classifyStatus(getField(item, ['status'])) === 'sent').length;
+const accepted = allData.filter(item => classifyStatus(getField(item, ['status'])) === 'accepted').length;
+const reject = allData.filter(item => classifyStatus(getField(item, ['status'])) === 'reject').length;
 elStatTotal.textContent = total;
 elStatSent.textContent = sent;
-elStatOther.textContent = Math.max(0, total - sent);
+elStatAccepted.textContent = accepted;
+elStatReject.textContent = reject;
 }
 function renderList() {
 const q = elSearch.value.trim().toLowerCase();
@@ -578,7 +674,10 @@ return `
 <span>📅 ${escapeHtml(tanggal)}</span>
 <span>📍 ${escapeHtml(lokasi)}</span>
 </div>
+<div class="card-actions">
 <button class="detail-toggle" type="button" data-idx="${idx}">Lihat detail ▾</button>
+<button class="btn-edit-status" type="button" data-no="${escapeHtml(no)}" data-posisi="${escapeHtml(posisi)}" data-perusahaan="${escapeHtml(perusahaan)}" data-status="${escapeHtml(status)}" data-catatan="${escapeHtml(catatan)}">Edit Status</button>
+</div>
 <div class="details" id="detail-${idx}">
 ${kontak ? `<p><strong>Kontak:</strong> ${escapeHtml(kontak)}</p>` : ''}
 ${subjek ? `<p><strong>Subjek:</strong> ${escapeHtml(subjek)}</p>` : ''}
@@ -588,6 +687,7 @@ ${catatan ? `<p><strong>Catatan:</strong> ${escapeHtml(catatan)}</p>` : ''}
 </div>
 </article>`;
 }).join('');
+
 document.querySelectorAll('.detail-toggle').forEach(btn => {
 btn.addEventListener('click', () => {
 const panel = document.getElementById('detail-' + btn.dataset.idx);
@@ -595,7 +695,17 @@ const isOpen = panel.classList.toggle('open');
 btn.textContent = isOpen ? 'Tutup detail ▴' : 'Lihat detail ▾';
 });
 });
+document.querySelectorAll('.btn-edit-status').forEach(btn => {
+btn.addEventListener('click', () => {
+document.getElementById('editNo').value = btn.dataset.no;
+document.getElementById('editLabelInfo').textContent = btn.dataset.posisi + ' — ' + btn.dataset.perusahaan;
+document.getElementById('editStatus').value = btn.dataset.status || 'Sudah Dikirim';
+document.getElementById('editCatatan').value = btn.dataset.catatan || '';
+elStatusModal.classList.add('open');
+});
+});
 }
+
 document.getElementById('btnSync').addEventListener('click', loadData);
 elSearch.addEventListener('input', renderList);
 document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -606,6 +716,7 @@ activeFilter = btn.dataset.filter;
 renderList();
 });
 });
+
 document.getElementById('btnOpenModal').addEventListener('click', () => {
 document.getElementById('fTanggal').value = new Date().toISOString().split('T')[0];
 elModal.classList.add('open');
@@ -614,12 +725,19 @@ document.getElementById('btnCloseModal').addEventListener('click', () => elModal
 elModal.addEventListener('click', e => {
 if (e.target === elModal) elModal.classList.remove('open');
 });
+
+document.getElementById('btnCloseStatusModal').addEventListener('click', () => elStatusModal.classList.remove('open'));
+elStatusModal.addEventListener('click', e => {
+if (e.target === elStatusModal) elStatusModal.classList.remove('open');
+});
+
 document.getElementById('addForm').addEventListener('submit', async e => {
 e.preventDefault();
 const btn = document.getElementById('btnSubmit');
 btn.disabled = true;
 btn.textContent = 'Menyimpan...';
 const payload = {
+action: 'add',
 tanggal: document.getElementById('fTanggal').value,
 posisi: document.getElementById('fPosisi').value.trim(),
 perusahaan: document.getElementById('fPerusahaan').value.trim(),
@@ -649,6 +767,36 @@ btn.disabled = false;
 btn.textContent = 'Simpan ke Google Sheets';
 }
 });
+
+document.getElementById('statusForm').addEventListener('submit', async e => {
+e.preventDefault();
+const btn = document.getElementById('btnSaveStatus');
+btn.disabled = true;
+btn.textContent = 'Menyimpan...';
+const payload = {
+action: 'updateStatus',
+no: document.getElementById('editNo').value,
+status: document.getElementById('editStatus').value,
+catatan: document.getElementById('editCatatan').value.trim()
+};
+try {
+await fetch(API_URL, {
+method: 'POST',
+mode: 'no-cors',
+headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+body: JSON.stringify(payload)
+});
+elStatusModal.classList.remove('open');
+showToast('Status diperbarui di Sheets');
+setTimeout(loadData, 1200);
+} catch (err) {
+showToast('Gagal memperbarui status');
+} finally {
+btn.disabled = false;
+btn.textContent = 'Simpan Perubahan Status';
+}
+});
+
 loadData();
 </script>
 </body>
