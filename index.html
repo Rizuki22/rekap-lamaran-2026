@@ -216,6 +216,11 @@ color: var(--amber);
 border-color: #fde68a;
 background: var(--amber-soft);
 }
+.badge.process {
+color: #7e22ce;
+border-color: #e9d5ff;
+background: #faf5ff;
+}
 .badge.reject {
 color: var(--red);
 border-color: #fecaca;
@@ -445,10 +450,11 @@ display: block;
 <input class="search-box" id="searchInput" type="search" placeholder="Cari posisi, perusahaan, atau lokasi...">
 <div class="filters" id="filterBar">
 <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+<button class="filter-btn" data-filter="draft" type="button">Belum Dikirim</button>
 <button class="filter-btn" data-filter="sent" type="button">Sudah Dikirim</button>
-<button class="filter-btn" data-filter="draft" type="button">Proses / Interview</button>
+<button class="filter-btn" data-filter="process" type="button">Diproses / Interview</button>
 <button class="filter-btn" data-filter="accepted" type="button">Diterima</button>
-<button class="filter-btn" data-filter="reject" type="button">Ditolak / Batal</button>
+<button class="filter-btn" data-filter="reject" type="button">Ditolak</button>
 </div>
 <section class="list" id="appList">
 <div class="loading">Memuat data dari Google Sheets...</div>
@@ -471,13 +477,11 @@ display: block;
 <div class="form-group">
 <label for="fStatus">Status Lamaran</label>
 <select id="fStatus">
+<option value="Belum Dikirim">Belum Dikirim</option>
 <option value="Sudah Dikirim">Sudah Dikirim</option>
-<option value="Proses Seleksi">Proses Seleksi</option>
-<option value="Interview">Interview</option>
+<option value="Diproses / Interview">Diproses / Interview</option>
 <option value="Diterima">Diterima</option>
 <option value="Ditolak">Ditolak</option>
-<option value="Draft">Draft</option>
-<option value="Tidak Dilanjutkan">Tidak Dilanjutkan</option>
 </select>
 </div>
 </div>
@@ -527,20 +531,18 @@ display: block;
 <button class="btn-close" id="btnCloseStatusModal" type="button">&times;</button>
 </div>
 <form id="statusForm">
-<input type="hidden" id="editNo">
+<input type="hidden" id="editNo"><input type="hidden" id="editPosisi"><input type="hidden" id="editPerusahaan">
 <div class="form-group">
 <label id="editLabelInfo" style="color:#0f172a;font-size:14px;"></label>
 </div>
 <div class="form-group">
 <label for="editStatus">Status Baru</label>
 <select id="editStatus" required>
+<option value="Belum Dikirim">Belum Dikirim</option>
 <option value="Sudah Dikirim">Sudah Dikirim</option>
-<option value="Proses Seleksi">Proses Seleksi</option>
-<option value="Interview">Interview</option>
+<option value="Diproses / Interview">Diproses / Interview</option>
 <option value="Diterima">Diterima</option>
 <option value="Ditolak">Ditolak</option>
-<option value="Draft">Draft</option>
-<option value="Tidak Dilanjutkan">Tidak Dilanjutkan</option>
 </select>
 </div>
 <div class="form-group">
@@ -575,8 +577,14 @@ setTimeout(() => elToast.classList.remove('show'), 2500);
 function getField(item, keywords) {
 const keys = Object.keys(item);
 for (const kw of keywords) {
+const exact = keys.find(k => k.toLowerCase().trim() === kw);
+if (exact && item[exact] !== null && item[exact] !== undefined && String(item[exact]).trim() !== '') {
+return String(item[exact]).trim();
+}
+}
+for (const kw of keywords) {
 const found = keys.find(k => k.toLowerCase().includes(kw));
-if (found && item[found] !== null && item[found] !== undefined) {
+if (found && item[found] !== null && item[found] !== undefined && String(item[found]).trim() !== '') {
 return String(item[found]).trim();
 }
 }
@@ -602,7 +610,8 @@ function classifyStatus(status) {
 const s = (status || '').toLowerCase();
 if (s.includes('terima') || s.includes('lolos') || s.includes('accept')) return 'accepted';
 if (s.includes('tolak') || s.includes('batal') || s.includes('tidak') || s.includes('gagal')) return 'reject';
-if (s.includes('kirim') || s.includes('sent')) return 'sent';
+if (s.includes('proses') || s.includes('interview')) return 'process';
+if (s.includes('sudah dikirim') || s.includes('sent')) return 'sent';
 return 'draft';
 }
 function escapeHtml(str) {
@@ -615,7 +624,12 @@ elList.innerHTML = '<div class="loading">Memuat data dari Google Sheets...</div>
 try {
 const res = await fetch(API_URL + '?t=' + Date.now());
 const json = await res.json();
-allData = Array.isArray(json) ? sortNewestFirst(json) : [];
+allData = Array.isArray(json) ? sortNewestFirst(json.filter(r => {
+const p = getField(r, ['posisi']);
+const c = getField(r, ['perusahaan', 'instansi']);
+const t = getField(r, ['tanggal']);
+return p || c || t;
+})) : [];
 updateStats();
 renderList();
 showToast('Data tersinkronisasi');
@@ -698,6 +712,8 @@ btn.textContent = isOpen ? 'Tutup detail ▴' : 'Lihat detail ▾';
 document.querySelectorAll('.btn-edit-status').forEach(btn => {
 btn.addEventListener('click', () => {
 document.getElementById('editNo').value = btn.dataset.no;
+document.getElementById('editPosisi').value = btn.dataset.posisi;
+document.getElementById('editPerusahaan').value = btn.dataset.perusahaan;
 document.getElementById('editLabelInfo').textContent = btn.dataset.posisi + ' — ' + btn.dataset.perusahaan;
 document.getElementById('editStatus').value = btn.dataset.status || 'Sudah Dikirim';
 document.getElementById('editCatatan').value = btn.dataset.catatan || '';
@@ -773,11 +789,16 @@ e.preventDefault();
 const btn = document.getElementById('btnSaveStatus');
 btn.disabled = true;
 btn.textContent = 'Menyimpan...';
+const noVal = document.getElementById('editNo').value.trim();
+const statusVal = document.getElementById('editStatus').value;
+const catatanVal = document.getElementById('editCatatan').value.trim();
 const payload = {
 action: 'updateStatus',
-no: document.getElementById('editNo').value,
-status: document.getElementById('editStatus').value,
-catatan: document.getElementById('editCatatan').value.trim()
+no: noVal,
+posisi: document.getElementById('editPosisi').value,
+perusahaan: document.getElementById('editPerusahaan').value,
+status: statusVal,
+catatan: catatanVal
 };
 try {
 await fetch(API_URL, {
@@ -786,9 +807,21 @@ mode: 'no-cors',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
 body: JSON.stringify(payload)
 });
+// Update local cache immediately so UI reflects edit even if Apps Script didn't match no
+allData = allData.map(row => {
+const rowNo = getField(row, ['no']);
+if (noVal && String(rowNo) === String(noVal)) {
+const statusKey = Object.keys(row).find(k => k.toLowerCase().includes('status')) || 'Status Lamaran';
+const noteKey = Object.keys(row).find(k => k.toLowerCase().includes('catatan')) || 'Catatan / Kendala';
+return { ...row, [statusKey]: statusVal, [noteKey]: catatanVal };
+}
+return row;
+});
+updateStats();
+renderList();
 elStatusModal.classList.remove('open');
-showToast('Status diperbarui di Sheets');
-setTimeout(loadData, 1200);
+showToast('Status diperbarui (cek Sheets jika belum berubah)');
+setTimeout(loadData, 1500);
 } catch (err) {
 showToast('Gagal memperbarui status');
 } finally {
